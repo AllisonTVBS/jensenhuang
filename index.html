@@ -254,16 +254,15 @@ function applySheet(csv){
   PARTS.forEach(function(p){var l=map[p.n];if(l&&l.length){any=true;l.sort(function(a,b){return b.k-a.k});p.a=l;}});
   return any;
 }
-function hearFeat(){return '<section id="hearguide"><a class="feat" href="'+url(HFEAT)+'" target="_blank" rel="noopener"><div class="ph"><img src="'+HFEAT.img+'" alt="'+esc(HFEAT.t)+'" onerror="this.remove()"></div><div class="fb"><span class="fk">'+HFEAT.k+'</span><h2>'+esc(HFEAT.t)+'</h2><p>'+esc(HFEAT.s)+'</p><span class="go">閱讀聽證會懶人包</span></div></a></section>';}
-function hearHtml(){var h='';h+='<div class="tl"><h3>聽證會三日行程</h3><ol>';HTL.forEach(function(t){h+='<li'+(t[2]?' class="hot"':'')+'><b>'+t[0]+'</b><p>'+esc(t[1])+'</p></li>';});return h+'</ol></div>';}
+function hearFeat(){return '<a class="feat" href="'+url(HFEAT)+'" target="_blank" rel="noopener"><div class="ph"><img src="'+HFEAT.img+'" alt="'+esc(HFEAT.t)+'" onerror="this.remove()"></div><div class="fb"><span class="fk">'+HFEAT.k+'</span><h2>'+esc(HFEAT.t)+'</h2><p>'+esc(HFEAT.s)+'</p><span class="go">閱讀聽證會懶人包</span></div></a>';}
+function hearHtml(){var h=hearFeat();h+='<div class="tl"><h3>聽證會三日行程</h3><ol>';HTL.forEach(function(t){h+='<li'+(t[2]?' class="hot"':'')+'><b>'+t[0]+'</b><p>'+esc(t[1])+'</p></li>';});return h+'</ol></div>';}
 function render(){
 var main=document.getElementById("main"),nav=document.getElementById("nav"),total=0,html="",navh="";
 html+='<section id="guide"><a class="feat" href="'+url(FEAT)+'" target="_blank" rel="noopener"><div class="ph"><img src="'+FEAT.img+'" alt="'+esc(FEAT.t)+'" onerror="this.remove()"></div><div class="fb"><span class="fk">'+FEAT.k+'</span><h2>'+esc(FEAT.t)+'</h2><p>'+esc(FEAT.s)+'</p><span class="go">閱讀完整懶人包</span></div></a></section>';
 PARTS.forEach(function(p){
   p.a=p.a.filter(function(a){var u=url(a);return u.indexOf(FEAT.id)<0&&u.indexOf(HFEAT.id)<0;});
   total+=p.a.length;
-  if(p.id==="hearing"){html+=hearFeat();}
-  navh+='<a href="#'+p.id+'" target="_self" data-id="'+p.id+'">'+p.nav+'</a>';
+    navh+='<a href="#'+p.id+'" target="_self" data-id="'+p.id+'">'+p.nav+'</a>';
   html+='<section id="'+p.id+'"><div class="sh"><span class="pn">PART '+p.n+'</span><h2>'+esc(p.h)+'</h2></div><p class="intro">'+esc(p.intro)+'</p>'+(p.id==="hearing"?hearHtml():'')+'<div class="car"><button class="btn l" aria-label="上一頁">‹</button><div class="rail">';
   p.a.forEach(function(a){
     html+='<a class="card" href="'+url(a)+'" target="_blank" rel="noopener"><div class="ph">'+(a.img?'<img src="'+a.img+'" alt="'+esc(a.t)+'" loading="lazy" onerror="this.remove()">':'')+'<i>'+a.d+'</i></div><h3>'+esc(a.t)+'</h3></a>';
