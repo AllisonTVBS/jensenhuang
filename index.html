@@ -254,7 +254,8 @@ function applySheet(csv){
   PARTS.forEach(function(p){var l=map[p.n];if(l&&l.length){any=true;l.sort(function(a,b){return b.k-a.k});p.a=l;}});
   return any;
 }
-function hearHtml(){var h='<a class="feat" href="'+url(HFEAT)+'" target="_blank" rel="noopener"><div class="ph"><img src="'+HFEAT.img+'" alt="'+esc(HFEAT.t)+'" onerror="this.remove()"></div><div class="fb"><span class="fk">'+HFEAT.k+'</span><h3 style="font-size:clamp(20px,2.4vw,26px);line-height:1.4;font-weight:800;margin:0">'+esc(HFEAT.t)+'</h3><p>'+esc(HFEAT.s)+'</p><span class="go">閱讀聽證會懶人包</span></div></a>';h+='<div class="tl"><h3>聽證會三日行程</h3><ol>';HTL.forEach(function(t){h+='<li'+(t[2]?' class="hot"':'')+'><b>'+t[0]+'</b><p>'+esc(t[1])+'</p></li>';});return h+'</ol></div>';}
+function hearFeat(){return '<section id="hearguide"><a class="feat" href="'+url(HFEAT)+'" target="_blank" rel="noopener"><div class="ph"><img src="'+HFEAT.img+'" alt="'+esc(HFEAT.t)+'" onerror="this.remove()"></div><div class="fb"><span class="fk">'+HFEAT.k+'</span><h2>'+esc(HFEAT.t)+'</h2><p>'+esc(HFEAT.s)+'</p><span class="go">閱讀聽證會懶人包</span></div></a></section>';}
+function hearHtml(){var h='';h+='<div class="tl"><h3>聽證會三日行程</h3><ol>';HTL.forEach(function(t){h+='<li'+(t[2]?' class="hot"':'')+'><b>'+t[0]+'</b><p>'+esc(t[1])+'</p></li>';});return h+'</ol></div>';}
 function render(){
 var main=document.getElementById("main"),nav=document.getElementById("nav"),total=0,html="",navh="";
 navh+='<a href="#guide" target="_self" data-id="guide">完整懶人包</a>';
@@ -262,6 +263,7 @@ html+='<section id="guide"><a class="feat" href="'+url(FEAT)+'" target="_blank" 
 PARTS.forEach(function(p){
   p.a=p.a.filter(function(a){var u=url(a);return u.indexOf(FEAT.id)<0&&u.indexOf(HFEAT.id)<0;});
   total+=p.a.length;
+  if(p.id==="hearing"){navh+='<a href="#hearguide" target="_self" data-id="hearguide">聽證懶人包</a>';html+=hearFeat();}
   navh+='<a href="#'+p.id+'" target="_self" data-id="'+p.id+'">'+p.nav+'</a>';
   html+='<section id="'+p.id+'"><div class="sh"><span class="pn">PART '+p.n+'</span><h2>'+esc(p.h)+'</h2></div><p class="intro">'+esc(p.intro)+'</p>'+(p.id==="hearing"?hearHtml():'')+'<div class="car"><button class="btn l" aria-label="上一頁">‹</button><div class="rail">';
   p.a.forEach(function(a){
