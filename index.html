@@ -75,10 +75,14 @@ h2{font-size:clamp(22px,4vw,30px);line-height:1.35}
 .vid .vp img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .vid .vp:after{content:"";position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;background:rgba(118,185,0,.92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%230e1a14' d='M9 6.5v11l9-5.5z'/%3E%3C/svg%3E") center/32px no-repeat}
 .vid .vp.on:after{display:none}
+.vid .vh{font-size:19px;font-weight:800;margin:0 0 10px}
+.vid.one .vgrid{grid-template-columns:minmax(0,760px)}
+.vid.full{margin-top:8px}
+.vid.full .vt{font-size:19px;padding:16px 18px 18px}
 .vid .vp iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
 .vid .vt{padding:12px 14px 14px;font-size:16px;font-weight:700;line-height:1.5}
 .vid .vd{display:block;font-size:13px;font-weight:400;color:var(--mute);margin-bottom:2px}
-@media(max-width:760px){.vid .vgrid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:2px 2px 10px}.vid .vgrid::-webkit-scrollbar{display:none}.vid .vi{flex:0 0 84%;scroll-snap-align:start}}
+@media(max-width:760px){.vid .vgrid{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;-ms-overflow-style:none;padding:2px 2px 10px}.vid .vgrid::-webkit-scrollbar{display:none}.vid .vi{flex:0 0 84%;scroll-snap-align:start}.vid.one .vi{flex:0 0 100%}}
 .tl{margin:34px 0 4px;background:var(--card);border-radius:14px;padding:22px 22px 8px;box-shadow:0 2px 10px rgba(14,26,20,.08)}
 .tl h3{font-size:20px;margin-bottom:14px}
 .tl ol{list-style:none;border-left:3px solid var(--g);margin-left:6px}
@@ -206,7 +210,15 @@ var FAQ=[
 ];
 
 var FEAT={id:"4055421",c:"world",t:"黃仁勳回歸輝達當CEO！11天復職時間軸、帶動台股大漲與國會調查一覽",img:"https://news-images.tvbs.com.tw/api/v1/image/01a20c3e-4499-7298-bd44-5f0eb58e0022.jpg?t=16x9&c=0,0,1200,675&w=800&h=450",k:"完整懶人包",s:"從請辭、董事會逆轉到復職生效，一次看懂11天時間軸、台美股市反應與國會調查後續。"};
-var VIDEOS=[];
+var VIDEOS=[
+{p:"hearing",v:"XSTJuZk6dJc",t:"黃仁勳2.0時代！法遵、治理分工攸關輝達永續"},
+{p:"wh",v:"z3NayxhIF8E",t:"黃仁勳重掌輝達帥印！CNN揭白宮72hr協調復職內幕"},
+{p:"myth",v:"FqzEycIzsYs",t:"洗碗打工變身AI教父　黃仁勳創輝達自嘲：不懂生意　「3關鍵節點」押對寶"},
+{p:"myth",v:"r5Q3OY2fZd8",t:"黃仁勳奠定AI霸主地位！豪賭GPU、CUDA　改寫全球運算規則"},
+{p:"asia",v:"6QOYooS2lwc",t:"從韓式炸雞到日式串燒　黃仁勳美食外交布局亞洲AI鐵三角"},
+{p:"care",v:"5mGUH5PaxiE",t:"黃仁勳最黑暗11天「台灣一路相挺」　101點燈、夜市老友喊再來吃豆花"}
+];
+var FULLV={v:"GF4xmqj4DJM",t:"川普力保、國會追問！黃仁勳復職後再闖國安關　AI霸業下一步怎麼走？"};
 var HFEAT={id:"4058497",c:"world",t:"黃仁勳聽證會懶人包》12/1閉門約談、12/3公開直播時間與四大質詢重點解析",img:"https://news-images.tvbs.com.tw/api/v1/image/01a22ae6-cb8a-73d4-a248-a9fa12b72d51.jpg?t=16x9&c=0,0,1200,675&w=800&h=450",k:"聽證會懶人包",s:"閉門約談與公開聽證怎麼分、直播時間何時、議員最想問哪四件事，一篇看懂。"};
 var HTL=[
 ["12/1","美東上午9時、台灣晚間10時，眾議院外交、情報與美中戰略競爭特別委員會對黃仁勳進行閉門約談，全程留存逐字紀錄，不對外公開。"],
@@ -250,6 +262,7 @@ function applySheet(csv){
   PARTS.forEach(function(p){var l=map[p.n];if(l&&l.length){any=true;l.sort(function(a,b){return b.k-a.k});p.a=l;}});
   return any;
 }
+function vItem(x){return '<div class="vi"><button class="vp" data-v="'+x.v+'" aria-label="播放：'+esc(x.t)+'"><img src="https://i.ytimg.com/vi/'+x.v+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></button><div class="vt">'+esc(x.t)+'</div></div>';}
 function hearFeat(){return '<a class="feat" href="'+url(HFEAT)+'" target="_blank" rel="noopener"><div class="ph"><img src="'+HFEAT.img+'" alt="'+esc(HFEAT.t)+'" onerror="this.remove()"></div><div class="fb"><span class="fk">'+HFEAT.k+'</span><h2>'+esc(HFEAT.t)+'</h2><p>'+esc(HFEAT.s)+'</p><span class="go">閱讀聽證會懶人包</span></div></a>';}
 function hearHtml(){var h=hearFeat();h+='<div class="tl"><h3>聽證會三日行程</h3><ol>';HTL.forEach(function(t){h+='<li'+(t[2]?' class="hot"':'')+'><b>'+t[0]+'</b><p>'+esc(t[1])+'</p></li>';});return h+'</ol></div>';}
 function render(){
@@ -265,24 +278,13 @@ PARTS.forEach(function(p){
   });
   html+='</div><button class="btn r" aria-label="下一頁">›</button></div>';
   if(p.n==="01"){html+='<div class="tl"><h3>11天復職時間軸</h3><ol>';TL.forEach(function(t){html+='<li'+(t[2]?' class="hot"':'')+'><b>'+t[0]+'</b><p>'+esc(t[1])+'</p></li>';});html+='</ol></div>';}
-  if(p.n==="01"&&VIDEOS.length){html+='<div class="vid"><div class="sh" style="margin-bottom:10px"><h2 style="font-size:22px">影音現場：黃仁勳復職當天</h2></div><div class="vgrid">';VIDEOS.forEach(function(x,i){html+='<div class="vi"><button class="vp" data-v="'+x.v+'" aria-label="播放：'+esc(x.t)+'"><img src="https://i.ytimg.com/vi/'+x.v+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></button><div class="vt"><span class="vd">'+x.d+'</span>'+esc(x.t)+'</div></div>';});html+='</div></div>';}
+  var pv=VIDEOS.filter(function(x){return x.p===p.id;});
+  if(pv.length){html+='<div class="vid'+(pv.length===1?' one':'')+'"><h3 class="vh">影音報導</h3><div class="vgrid">';pv.forEach(function(x){html+=vItem(x);});html+='</div></div>';}
   html+='</section>';
 });
 /* SOT */
-var hasSot=false;Object.keys(SOT_VIDEO).forEach(function(k){if(SOT_VIDEO[k])hasSot=true;});
-if(hasSot||/preview=1/.test(location.search)){
-  navh+='<a href="#sot" target="_self" data-id="sot">特別報導</a>';
-  html+='<section id="sot"><div class="sh"><span class="pn">PART 07</span><h2>黃仁勳王者歸來特別報導：六大單元深度解析</h2></div><p class="intro">TVBS新聞部特別報導小組，12月5日完整專題，從輝達33年、日韓台人脈、美企治理、白宮與國會攻防到台灣應援，完整解讀黃仁勳回鍋。</p><div class="sot">';
-  SOT_UNITS.forEach(function(u){
-    html+='<div class="unit"><h3><small>'+u.n+'</small>'+esc(u.t)+'</h3>';
-    u.i.forEach(function(s){
-      var v=SOT_VIDEO[s[0]];
-      html+='<div class="sotitem"><p>'+esc(s[1])+'</p>'+(v?'<iframe class="yt" loading="lazy" src="https://www.youtube.com/embed/'+v+'" allowfullscreen></iframe>':'<span class="soon">影片即將上線</span>')+'</div>';
-    });
-    html+='</div>';
-  });
-  html+='</div></section>';
-}
+navh+='<a href="#special" target="_self" data-id="special">特別報導</a>';
+html+='<section id="special"><div class="sh"><span class="pn">PART 07</span><h2>TVBS特別報導：黃仁勳王者歸來　川普強勢背書</h2></div><p class="intro">TVBS新聞部製作的一小時完整專題，從復職內幕、國會追問到輝達33年、亞洲AI布局與台灣應援，一次看完六大單元。</p><div class="vid one full"><div class="vgrid">'+vItem(FULLV)+'</div></div></section>';
 /* FAQ */
 navh+='<a href="#faq" target="_self" data-id="faq">常見問題</a>';
 html+='<section id="faq" class="faq"><div class="sh"><h2>黃仁勳回鍋常見問題</h2></div><p class="intro">讀者最常搜尋的問題，依TVBS新聞網已發布報導整理。</p>';
