@@ -293,7 +293,7 @@ function applySheet(csv){
   return any;
 }
 function vItem(x){return '<div class="vi"><button class="vp" data-v="'+x.v+'" aria-label="播放：'+esc(x.t)+'"><img src="https://i.ytimg.com/vi/'+x.v+'/hqdefault.jpg" alt="" loading="lazy" onerror="this.remove()"></button><div class="vt">'+esc(x.t)+'</div></div>';}
-function hearFeat(){return '<a class="feat" href="'+url(HFEAT)+'" target="_blank" rel="noopener"><div class="ph"><img src="'+HFEAT.img+'" alt="'+esc(HFEAT.t)+'" onerror="this.remove()"></div><div class="fb"><span class="fk">'+HFEAT.k+'</span><h2>'+esc(HFEAT.t)+'</h2><p>'+esc(HFEAT.s)+'</p><span class="go">閱讀聽證會懶人包</span></div></a>';}
+function hearFeat(){return '<a class="feat" href="'+url(HFEAT)+'" target="_blank" rel="noopener"><div class="ph"><img src="'+HFEAT.img+'" alt="'+esc(HFEAT.t)+'" onerror="this.remove()"></div><div class="fb"><span class="fk">'+HFEAT.k+'</span><h2>'+esc(HFEAT.t)+'</h2><p>'+esc(HFEAT.s)+'</p><span class="go">閱讀聽證會重點整理</span></div></a>';}
 function hearHtml(){var h=hearFeat();h+='<div class="tl"><h3>聽證會行程與後續</h3><ol>';HTL.forEach(function(t){h+='<li'+(t[2]?' class="hot"':'')+'><b>'+t[0]+'</b><p>'+esc(t[1])+'</p></li>';});return h+'</ol></div>';}
 function render(){
 var main=document.getElementById("main"),nav=document.getElementById("nav"),total=0,html="",navh="";
